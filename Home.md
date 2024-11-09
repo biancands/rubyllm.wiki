@@ -3,38 +3,76 @@
 Este mini projeto, tem como tema: Como LLM pode promover o aprendizado e o desenvolvimento de aplicações Ruby?. Utilizei o GitHub Copilot (baseado no modelo GPT-4) como ferramenta LLM para auxiliar no desenvolvimento dos exercícios do Homework 01 em Ruby. A extensão foi utilizada no vscode. Abaixo estão detalhadas as soluçõe dos exercícios, além de como o Copilot foi útil no processo.
 
 ## Exercício 1:
-
-Função _palindrome?_: Verifica se uma string é um palíndromo, ignorando maiúsculas e caracteres não alfanuméricos. A função usa _downcase_ para uniformizar o caso, _gsub_ para remover caracteres indesejados, e reverse para verificar a igualdade invertida.
-Função _count_words_: Conta a frequência de cada palavra em uma string, ignorando case e caracteres não alfanuméricos. A função usa _scan_ para encontrar palavras e um _hash_ para acumular as contagens.
-Copilot: foi utilizado para sugerir o código base e as expressões regulares para manipulação de strings, o que economizou tempo. A ferramenta ajudou na construção da lógica do palindrome? e na estrutura de contagem de palavras.
-
+Função palindrome?
+Objetivo: Determinar se uma string é um palíndromo, ignorando maiúsculas, espaços e caracteres não alfanuméricos.
+Algoritmo:
+Converte a string para minúsculas com downcase para garantir que a comparação seja case-insensitive.
+Usa gsub(/\W/, '') para remover todos os caracteres que não são letras ou números (onde \W é uma expressão regular para correspondência de caracteres não alfanuméricos).
+Compara a string "limpa" com sua versão invertida usando reverse. Se forem iguais, a string é um palíndromo.
+Copilot: O Copilot ajudou a sugerir o uso das expressões regulares e na sequência lógica de operações necessárias para limpar e comparar a string.
+Função count_words
+Objetivo: Contar a frequência de cada palavra em uma string.
+Algoritmo:
+Converte a string para minúsculas para ignorar case.
+Usa scan(/\b\w+\b/) para encontrar todas as "palavras" na string, onde \b corresponde aos limites de palavra e \w+ encontra sequências de caracteres alfanuméricos.
+Cria um hash (Hash.new(0)) para armazenar as contagens, onde cada palavra é uma chave e o valor é incrementado cada vez que a palavra aparece.
+Copilot: Sugeriu o uso de scan com a expressão regular correta e o uso de um hash com valor padrão para simplificar o cálculo das frequências.
 ## Exercício 2:
-
-Função _rps_game_winner_: Determina o vencedor em um jogo entre dois jogadores. Verifica o número de jogadores e a validade das estratégias, e então aplica as regras de "pedra, papel e tesoura" (R, P, S).
-Função _rps_tournament_winner_: Resolve um torneio de jogos recursivamente, chamando rps_game_winner até que reste apenas um vencedor.
-Copilot: foi útil para construir a lógica de verificação de condições e na estrutura recursiva para o torneio. Ele sugeriu uma estrutura para organizar o código que tornou a implementação mais funcional.
-
+Função rps_game_winner
+Objetivo: Determinar o vencedor entre dois jogadores de "pedra, papel e tesoura".
+Algoritmo:
+Verifica se há exatamente 2 jogadores, levantando um WrongNumberOfPlayersError caso contrário.
+Define as estratégias válidas (R, P, S) e verifica se ambas as estratégias dos jogadores são válidas; se não, levanta NoSuchStrategyError.
+Compara as estratégias: se forem iguais, o primeiro jogador vence; caso contrário, aplica as regras do jogo (R > S, S > P, P > R) para determinar o vencedor.
+Copilot: Auxiliou na estrutura condicional para verificar as estratégias e definir o vencedor.
+Função rps_tournament_winner
+Objetivo: Resolver um torneio de "pedra, papel e tesoura" representado como uma estrutura de árvore, até restar apenas um vencedor.
+Algoritmo:
+Usa recursão para navegar pela estrutura de torneio; cada partida é resolvida chamando rps_game_winner.
+Para cada "round", chama rps_tournament_winner nas subestruturas até obter o vencedor final.
+Copilot: Sugeriu a abordagem recursiva para navegar na estrutura de torneio e aplicar a função rps_game_winner em cada confronto.
 ## Exercício 3:
-
-A função _combine_anagrams_ agrupa palavras que são anagramas em um array de arrays. Cada palavra é processada para uma chave canônica, criada ao ordenar os caracteres em minúsculas.
-Copilot: O Copilot ajudou a configurar o hash para o agrupamento e a identificar a técnica de chave canônica com sort e downcase, facilitando o desenvolvimento do algoritmo de anagramas.
-
+Função combine_anagrams
+Objetivo: Agrupar palavras que são anagramas em subarrays.
+Algoritmo:
+Cria um hash onde cada chave é a versão ordenada (em minúsculas) das letras de uma palavra, e o valor é uma lista de palavras com essa "forma canônica".
+Para cada palavra, converte para minúsculas, ordena as letras e usa essa sequência como chave no hash.
+No final, retorna apenas os valores do hash, que são os grupos de anagramas.
+Copilot: Sugeriu a estrutura do hash com valor padrão (array) e o uso de sort para gerar a chave canônica de cada grupo de anagramas.
 ## Exercício 4:
-
-_Classe Dessert_: Classe básica para sobremesas, com atributos name e calories, e métodos _healthy?_ e _delicious?_.
-_Classe JellyBean_: Extende Dessert e adiciona flavor, redefinindo _delicious?_ para retornar falso se o sabor for "black licorice".
-Copilot: O Copilot ajudou com a sintaxe Ruby para herança de classes e a definição de métodos sobrepostos.
-
+Classe Dessert
+Objetivo: Representar uma sobremesa com propriedades básicas.
+Algoritmo:
+Define atributos name e calories com attr_accessor para getters e setters.
+O método healthy? verifica se as calorias são menores que 200.
+O método delicious? retorna true para todas as sobremesas.
+Copilot: Sugeriu a estrutura da classe e ajudou a definir os métodos healthy? e delicious?.
+Classe JellyBean
+Objetivo: Representar um tipo específico de sobremesa (JellyBean) com sabor.
+Algoritmo:
+Extende a classe Dessert, adicionando o atributo flavor.
+Redefine o método delicious? para retornar false se o sabor for "black licorice", caso contrário, retorna true.
+Copilot: Facilitou a implementação da herança e a modificação do método delicious?.
 ## Exercício 5:
-
-Define _attr_accessor_with_history_, que cria um histórico de valores para o atributo. Usa _class_eval_ para gerar métodos dinamicamente.
-Copilot: O Copilot sugeriu a estrutura do class_eval e ajudou a implementar a lógica para armazenar o histórico dos valores do atributo.
-
+Método attr_accessor_with_history
+Objetivo: Criar um acessor com histórico para um atributo.
+Algoritmo:
+Define um getter e um getter de histórico (attr_reader "#{attr_name}_history").
+Usa class_eval para criar dinamicamente um setter que registra os valores anteriores em um array de histórico (@#{attr_name}_history).
+Copilot: Ajudou a estruturar o class_eval e a lógica de armazenamento de histórico para cada novo valor.
 ## Exercício 6:
-
-Conversão de Moedas: A classe _Numeric_ é estendida para permitir métodos de conversão de moedas com method_missing.
-Método palindrome?: Implementado para String e Enumerable, verificando se uma string ou coleção é palíndroma.
-Copilot: Utilizado para configurar o method_missing e implementar a conversão entre moedas, além de adaptar a lógica de palíndromos para diferentes tipos de dados.
+Conversão de Moedas
+Objetivo: Permitir conversão entre várias moedas usando uma extensão da classe Numeric.
+Algoritmo:
+Define uma hash de taxas de conversão e usa method_missing para detectar chamadas de métodos que representam moedas (por exemplo, 5.dollars).
+Converte o valor para a moeda de destino com o método in, dividindo pela taxa de conversão da moeda.
+Copilot: Sugeriu o uso de method_missing e ajudou a configurar a lógica para manipular as conversões de moedas.
+Método palindrome? em String e Enumerable
+Objetivo: Verificar se uma string ou uma coleção é um palíndromo.
+Algoritmo:
+Para String, limpa a string e a compara com sua versão invertida.
+Para Enumerable, converte a coleção em um array e verifica se é igual ao seu reverso.
+Copilot: Auxiliou na implementação do método palindrome? em Enumerable e na adaptação da lógica para diferentes tipos de dados.
 
 ## Análise do Tempo e Esforço
 Tempo para Entendimento: O uso do Copilot reduziu bastante o tempo para entender e implementar os conceitos de Ruby, pois sugeriu estruturas que me ajudaram a resolver os problemas, corrigiu os erros e sugeriu algoritmos melhores.
