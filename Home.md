@@ -36,6 +36,10 @@ Conversão de Moedas: A classe _Numeric_ é estendida para permitir métodos de 
 Método palindrome?: Implementado para String e Enumerable, verificando se uma string ou coleção é palíndroma.
 Copilot: Utilizado para configurar o method_missing e implementar a conversão entre moedas, além de adaptar a lógica de palíndromos para diferentes tipos de dados.
 
+## Análise do Tempo e Esforço
+Tempo para Entendimento: O uso do Copilot reduziu bastante o tempo para entender e implementar os conceitos de Ruby, pois sugeriu estruturas que me ajudaram a resolver os problemas, corrigiu os erros e sugeriu algoritmos melhores.
+Esforço no Desenvolvimento: O Copilot forneceu partes do código, permitindo foco na lógica do problema em vez de detalhes específicos da linguagem.
+
 ## Conclusão
 
 O GitHub Copilot se mostrou uma ferramenta extremamente útil para aprender Ruby. Ele forneceu sugestões relevantes e ajudou a compreender novas sintaxes e técnicas ao "colocar a mão na massa". O uso do Copilot facilitou o aprendizado de Ruby e a resolução de problemas de forma prática e intuitiva.
